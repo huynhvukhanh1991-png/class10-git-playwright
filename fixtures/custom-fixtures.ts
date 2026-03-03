@@ -2,12 +2,14 @@ import {test as base} from '@playwright/test';
 import { CommonDialog } from '../pages/dialog/CommonDialog';
 import { HomePage } from '../pages/HomePage';
 import { LoginPage } from '../pages/LoginPage';
+import { RegisterPage } from '../pages/RegisterPage';
 
 // Declare the types of your fixtures.
 type MyFixtures = {
   homePage: HomePage;
   loginPage: LoginPage;
   commonDialog: CommonDialog;
+  registerPage: RegisterPage;
 };
 
 // Extend base test by providing "todoPage" and "settingsPage".
@@ -24,6 +26,9 @@ export const test = base.extend<MyFixtures>({
   },
     loginPage: async ({ page }, use) => {
         await use(new LoginPage(page));
+    },
+    registerPage: async ({ page }, use) => {
+        await use(new RegisterPage(page));
     },
     commonDialog: async ({ page }, use) => {
         await use(new CommonDialog(page));
